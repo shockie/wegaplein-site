@@ -1,0 +1,52 @@
+---
+interface Props {
+  heading: string;
+  items: string[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="activities">
+  <div class="wrap">
+    <h2 class="section-title">{heading}</h2>
+    <ol>
+      {items.map((item) => <li>{item}</li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .activities {
+    padding-block: 36px 44px;
+    border-top: 6px solid var(--navy);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: item;
+    border-bottom: 2px solid var(--navy);
+    font-weight: 800;
+    font-size: clamp(26px, 6.7vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  li {
+    counter-increment: item;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding-block: 16px;
+    border-top: 2px solid var(--navy);
+  }
+
+  li::before {
+    content: counter(item, decimal-leading-zero);
+    min-width: 26px;
+    font-size: 14px;
+    color: var(--orange-text);
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Activities from '../components/Activities.astro';
+import Food from '../components/Food.astro';
+import Sponsors from '../components/Sponsors.astro';
+import Donation from '../components/Donation.astro';
+import Footer from '../components/Footer.astro';
+
+const entry = await getEntry('site', 'site');
+if (!entry) {
+  throw new Error('src/content/site.json mist het onderdeel "site".');
+}
+const s = entry.data;
+---
+
+<Layout title={s.title} description={s.description}>
+  <Header {...s.header} />
+  <main>
+    <Hero {...s.hero} />
+    <Activities {...s.activities} />
+    <Food {...s.food} />
+    <Sponsors {...s.sponsors} />
+    <Donation {...s.donation} />
+  </main>
+  <Footer {...s.footer} />
+</Layout>

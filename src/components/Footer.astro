@@ -1,0 +1,65 @@
+---
+interface Props {
+  organisation: string;
+  instagramUrl?: string;
+  instagramLabel: string;
+}
+
+const { organisation, instagramUrl, instagramLabel } = Astro.props;
+---
+
+<footer>
+  <div class="wrap row">
+    <span class="org">{organisation}</span>
+    {
+      instagramUrl && (
+        <a href={instagramUrl} rel="noopener" aria-label={instagramLabel} class="ig">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 6px solid var(--navy);
+    padding-block: 12px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .org {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+</style>

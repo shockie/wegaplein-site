@@ -1,0 +1,75 @@
+---
+interface Props {
+  name: string;
+  date: string;
+}
+
+const { name, date } = Astro.props;
+---
+
+<div class="top">
+  <header>
+    <span class="name">{name}</span>
+    <span class="date">{date}</span>
+  </header>
+  <!-- Driekleurige vlaggenlijn: oranje, donkerblauw, zand. Wordt herhaald over de volle breedte. -->
+  <svg class="bunting" height="36" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="flags" width="128" height="36" patternUnits="userSpaceOnUse">
+        <polygon points="2,0 42,0 22,34" class="f1"></polygon>
+        <polygon points="44.7,0 84.7,0 64.7,34" class="f2"></polygon>
+        <polygon points="87.3,0 127.3,0 107.3,34" class="f3"></polygon>
+      </pattern>
+    </defs>
+    <rect width="100%" height="36" fill="url(#flags)"></rect>
+  </svg>
+</div>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 52px;
+    padding-inline: max(20px, calc((100% - 680px) / 2 + 24px));
+    background: var(--navy);
+    color: var(--cream);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+
+  .date {
+    font-size: 13px;
+    color: var(--orange-bright);
+  }
+
+  .bunting {
+    display: block;
+    width: 100%;
+  }
+
+  .f1 {
+    fill: var(--orange);
+  }
+
+  .f2 {
+    fill: var(--navy);
+  }
+
+  .f3 {
+    fill: var(--sand);
+  }
+</style>

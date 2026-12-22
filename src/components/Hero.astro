@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  date: string;
+  titleTop: string;
+  titleBottom: string;
+  lead: string;
+  text: string;
+  photo?: ImageMetadata;
+  photoPosition?: string;
+}
+
+const { date, titleTop, titleBottom, lead, text, photo, photoPosition = '50% 50%' } = Astro.props;
+---
+
+<section class:list={['hero', { 'has-photo': photo }]}>
+  {
+    photo && (
+      <>
+        <Image
+          src={photo}
+          alt=""
+          class="bg"
+          widths={[640, 1280, 1920]}
+          sizes="100vw"
+          loading="eager"
+          style={`object-position: ${photoPosition}`}
+        />
+        <div class="veil" />
+      </>
+    )
+  }
+  <div class="wrap content">
+    <p class="date">{date}</p>
+    <h1>
+      <span class="top">{titleTop}</span>
+      <span class="bottom">{titleBottom}</span>
+    </h1>
+    <p class="lead">{lead}</p>
+    <p class="text">{text}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: 56px 72px;
+  }
+
+  .hero.has-photo {
+    padding-bottom: 230px;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Crèmekleurig laagje zodat de titel leesbaar blijft; onderaan is de foto vrij. */
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(246 241 231 / 0.94) 0%,
+      rgb(246 241 231 / 0.86) 55%,
+      rgb(246 241 231 / 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+  }
+
+  .date {
+    margin: 0;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 18px 0 0;
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .top {
+    font-size: clamp(56px, 18vw, 112px);
+  }
+
+  .bottom {
+    margin-left: -0.04em;
+    font-size: clamp(112px, 36vw, 224px);
+    color: var(--orange);
+  }
+
+  .lead {
+    margin: 22px 0 0;
+    max-width: 14em;
+    font-weight: 800;
+    font-size: clamp(26px, 6.7vw, 36px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    white-space: pre-line;
+  }
+
+  .text {
+    margin: 16px 0 0;
+    max-width: 17em;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+</style>

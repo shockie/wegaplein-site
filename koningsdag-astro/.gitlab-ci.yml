@@ -1,0 +1,13 @@
+pages:
+  image: node:lts
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+    # GitLab Pages publiceert alleen een map die "public" heet.
+    - rm -rf public-build && mv dist public-build && rm -rf public && mv public-build public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

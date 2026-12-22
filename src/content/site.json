@@ -1,0 +1,76 @@
+{
+  "site": {
+    "title": "Koningsdag op het Wegaplein",
+    "description": "Koningsdag op het Wegaplein in Hilversum: vrijmarkt, spelletjes, live muziek, foodtrucks en een ijswagen.",
+
+    "header": {
+      "name": "Koningsdag Wegaplein",
+      "date": "27.04"
+    },
+
+    "hero": {
+      "date": "Dinsdag 27 april 2027",
+      "titleTop": "Konings",
+      "titleBottom": "dag",
+      "lead": "Feest op het\nWegaplein",
+      "text": "Vlaggen uit, stoelen mee en heel Hilversum op het plein."
+    },
+
+    "activities": {
+      "heading": "Wat is er te doen",
+      "items": [
+        "Vrijmarkt",
+        "Oranjespelen voor de kids",
+        "Live muziek",
+        "[nog een activiteit]"
+      ]
+    },
+
+    "food": {
+      "heading": "Eten en drinken",
+      "intro": "Foodtrucks en een ijswagen staan klaar op het plein, dus je hoeft niet thuis te koken.",
+      "items": [
+        {
+          "name": "[Foodtruck 1]",
+          "description": "[Korte omschrijving: wat verkoopt deze truck en waar is hij bekend van?]"
+        },
+        {
+          "name": "[Foodtruck 2]",
+          "description": "[Korte omschrijving: wat verkoopt deze truck en waar is hij bekend van?]"
+        },
+        {
+          "name": "[Foodtruck 3]",
+          "description": "[Korte omschrijving: wat verkoopt deze truck en waar is hij bekend van?]"
+        },
+        {
+          "name": "IJswagen",
+          "description": "[Korte omschrijving: welke smaken en waar komt de ijswagen vandaan?]"
+        }
+      ]
+    },
+
+    "sponsors": {
+      "heading": "Mogelijk gemaakt door",
+      "items": [
+        { "name": "[Sponsor 1]" },
+        { "name": "[Sponsor 2]" },
+        { "name": "[Sponsor 3]" },
+        { "name": "[Sponsor 4]" }
+      ]
+    },
+
+    "donation": {
+      "heading": "Steun het feest",
+      "text": "[Waarom vragen jullie om donaties? Voorbeeld: Dit feest organiseren we met vrijwilligers uit de buurt. Jouw bijdrage gaat naar het podium, het geluid en de spelletjes voor de kinderen.]",
+      "qrCaption": "Scan met de camera of je bank-app",
+      "buttonLabel": "Doneer via de link",
+      "buttonUrl": "#"
+    },
+
+    "footer": {
+      "organisation": "[organisatie]",
+      "instagramUrl": "https://www.instagram.com/",
+      "instagramLabel": "Instagram"
+    }
+  }
+}

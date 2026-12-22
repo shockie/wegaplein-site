@@ -1,0 +1,66 @@
+/* Kleuren en lettertype staan hier op één plek. Pas ze hier aan. */
+:root {
+  --navy: #12224a;
+  --cream: #f6f1e7;
+  --sand: #dccfb4;
+  --orange: #e4560f; /* grote koppen en vlaggetjes */
+  --orange-bright: #f26b21; /* vlakken en knoppen */
+  --orange-text: #c2410c; /* kleine oranje tekst, leesbaar op crème */
+  --font: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--orange-bright);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section-title {
+  margin: 0 0 22px;
+  font-weight: 800;
+  font-size: clamp(40px, 11.8vw, 64px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
