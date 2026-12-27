@@ -13,7 +13,8 @@
       "titleTop": "Konings",
       "titleBottom": "dag",
       "lead": "Feest op het\nWegaplein",
-      "text": "Vlaggen uit, stoelen mee en heel Hilversum op het plein."
+      "text": "Vlaggen uit, stoelen mee en heel Hilversum op het plein.",
+      "photo": "../assets/hero.jpg"
     },
 
     "activities": {
